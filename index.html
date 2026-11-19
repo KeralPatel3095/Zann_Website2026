@@ -72,7 +72,8 @@
     <link rel="icon" type="image/x-icon" href="images/Logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- HIRING POPUP: Inter weight 800 is only for the hiring title. Optional to drop ";800" when that popup is removed. -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWix+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkR4j8LhQvK4LLxNTa3N8R+4YBf6z7P6f7xg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="css/common.css">
@@ -1560,6 +1561,185 @@
                 font-size: 26px;
             }
         }
+
+        /* ===== HIRING POPUP START — delete through HIRING POPUP END ===== */
+        html.hire-modal-open,
+        body.hire-modal-open { overflow: hidden; }
+        html.hire-modal-open .cookie-consent { visibility: hidden; }
+        .hire-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 250;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.28s ease, visibility 0.28s ease;
+            text-transform: none;
+            text-align: center;
+        }
+        .hire-modal.is-open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        .hire-modal[hidden] { display: none !important; }
+        .hire-modal__backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(30, 40, 44, 0.46);
+            cursor: pointer;
+        }
+        .hire-modal__panel {
+            position: relative;
+            z-index: 1;
+            width: min(100%, 480px);
+            max-height: min(92vh, 760px);
+            overflow: auto;
+            background: #fff;
+            color: #2f383c;
+            border-radius: 22px;
+            padding: 36px 28px 32px;
+            box-shadow: 0 24px 60px rgba(30, 40, 44, 0.22);
+            text-transform: none;
+        }
+        .hire-modal__close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 50%;
+            background: #e2f2f6;
+            color: #1e282c;
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hire-modal__close:hover { background: #d3e8ee; }
+        .hire-modal__close:focus-visible {
+            outline: 2px solid #3d6d7a;
+            outline-offset: 2px;
+        }
+        .hire-modal__brand {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            color: #1e282c;
+            text-transform: lowercase;
+        }
+        .hire-modal__kicker {
+            margin: 12px 0 0;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #3d6d7a;
+        }
+        .hire-modal__title {
+            margin: 18px 0 0;
+            font-size: clamp(64px, 16vw, 88px);
+            font-weight: 800;
+            line-height: 0.82;
+            letter-spacing: -0.06em;
+            text-transform: uppercase;
+            color: #1e282c;
+        }
+        .hire-modal__role {
+            margin: 14px 0 0;
+            font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+            font-style: italic;
+            font-weight: 500;
+            font-size: 22px;
+            color: #4e5558;
+            text-transform: lowercase;
+        }
+        .hire-modal__depts {
+            margin-top: 22px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .hire-modal__dept {
+            background: #e2f2f6;
+            color: #245864;
+            border-radius: 16px;
+            padding: 16px 10px 14px;
+            font-size: clamp(18px, 4.6vw, 26px);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+        .hire-modal__dept span {
+            display: block;
+            margin-top: 8px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            color: #3d6d7a;
+        }
+        .hire-modal__dm {
+            margin: 22px 0 0;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #245864;
+        }
+        .hire-modal__where {
+            margin: 10px 0 0;
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: lowercase;
+            color: #2f383c;
+        }
+        .hire-modal__mail {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 12px 18px;
+            border-radius: 999px;
+            background: #fff;
+            border: 1px solid rgba(30, 40, 44, 0.1);
+            box-shadow: 0 8px 20px rgba(36, 88, 100, 0.12);
+            font-size: clamp(15px, 3.8vw, 18px);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            text-transform: lowercase;
+            text-decoration: none;
+            color: #1e282c;
+        }
+        .hire-modal__mail:hover { background: #f4fbfc; }
+        .hire-modal__phone {
+            display: block;
+            margin-top: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: none;
+            text-decoration: none;
+            color: #4e5558;
+        }
+        .hire-modal__phone:hover { color: #245864; }
+        @media (max-width: 420px) {
+            .hire-modal { padding: 12px; }
+            .hire-modal__panel { padding: 32px 16px 24px; border-radius: 18px; }
+            .hire-modal__depts { gap: 8px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hire-modal { transition: none; }
+        }
+        /* ===== HIRING POPUP END ===== */
     </style>
 </head>
 <body>
@@ -2549,6 +2729,27 @@
         </div>
     </div>
 
+    <!-- ===== HIRING POPUP START — delete through HIRING POPUP END ===== -->
+    <div class="hire-modal" id="hire-modal" hidden aria-hidden="true">
+        <div class="hire-modal__backdrop" data-hire-close tabindex="-1" aria-hidden="true"></div>
+        <div class="hire-modal__panel" role="dialog" aria-modal="true" aria-labelledby="hire-modal-title">
+            <button type="button" class="hire-modal__close" data-hire-close aria-label="Close hiring notice">&times;</button>
+            <p class="hire-modal__brand">zann</p>
+            <p class="hire-modal__kicker">toronto · est. 1987</p>
+            <h2 class="hire-modal__title" id="hire-modal-title">hiring</h2>
+            <p class="hire-modal__role">dental technician</p>
+            <div class="hire-modal__depts">
+                <p class="hire-modal__dept">denture<span>department</span></p>
+                <p class="hire-modal__dept">porcelain<span>department</span></p>
+            </div>
+            <p class="hire-modal__dm">dm us with your resume</p>
+            <p class="hire-modal__where">18 wynford dr, unit 718 · north york</p>
+            <a class="hire-modal__mail" href="mailto:info@zanndental.com?subject=Dental%20technician%20application">info@zanndental.com</a>
+            <a class="hire-modal__phone" href="tel:+14166965454">(416) 696-5454</a>
+        </div>
+    </div>
+    <!-- ===== HIRING POPUP END ===== -->
+
     <!-- Stats banner -->
     <section class="stats-banner scroll-animate" id="about">
         <div class="big-number animate-title">170k+</div>
@@ -2940,6 +3141,50 @@
                 if (!el.classList.contains('hero') && el.id !== 'how-it-works') observer.observe(el);
             });
             if (howSection) howObserver.observe(howSection);
+
+            // ===== HIRING POPUP START — delete through HIRING POPUP END =====
+            (function () {
+                var KEY = 'zann_hiring_notice';
+                var modal = document.getElementById('hire-modal');
+                if (!modal) return;
+                var closeBtn = modal.querySelector('.hire-modal__close');
+                function alreadySeen() {
+                    try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+                }
+                function markSeen() {
+                    try { sessionStorage.setItem(KEY, '1'); } catch (e) { /* ignore */ }
+                }
+                function closeModal() {
+                    if (!modal.classList.contains('is-open')) return;
+                    modal.classList.remove('is-open');
+                    modal.setAttribute('aria-hidden', 'true');
+                    document.documentElement.classList.remove('hire-modal-open');
+                    document.body.classList.remove('hire-modal-open');
+                    markSeen();
+                    window.setTimeout(function () {
+                        if (!modal.classList.contains('is-open')) modal.hidden = true;
+                    }, 280);
+                }
+                function openModal() {
+                    if (alreadySeen()) return;
+                    modal.hidden = false;
+                    modal.setAttribute('aria-hidden', 'false');
+                    document.documentElement.classList.add('hire-modal-open');
+                    document.body.classList.add('hire-modal-open');
+                    requestAnimationFrame(function () {
+                        modal.classList.add('is-open');
+                        if (closeBtn) closeBtn.focus();
+                    });
+                }
+                modal.querySelectorAll('[data-hire-close]').forEach(function (el) {
+                    el.addEventListener('click', closeModal);
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') closeModal();
+                });
+                window.setTimeout(openModal, 600);
+            })();
+            // ===== HIRING POPUP END =====
 
              // Cookie consent popup (index page)
             (function () {
