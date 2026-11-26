@@ -1563,7 +1563,7 @@
         }
 
         /* ===== HIRING POPUP START — delete through HIRING POPUP END ===== */
-        html.hire-modal-open,
+        /* html.hire-modal-open,
         body.hire-modal-open { overflow: hidden; }
         html.hire-modal-open .cookie-consent { visibility: hidden; }
         .hire-modal {
@@ -1738,7 +1738,7 @@
         }
         @media (prefers-reduced-motion: reduce) {
             .hire-modal { transition: none; }
-        }
+        } */
         /* ===== HIRING POPUP END ===== */
     </style>
 </head>
@@ -2730,7 +2730,7 @@
     </div>
 
     <!-- ===== HIRING POPUP START — delete through HIRING POPUP END ===== -->
-    <div class="hire-modal" id="hire-modal" hidden aria-hidden="true">
+    <!-- <div class="hire-modal" id="hire-modal" hidden aria-hidden="true">
         <div class="hire-modal__backdrop" data-hire-close tabindex="-1" aria-hidden="true"></div>
         <div class="hire-modal__panel" role="dialog" aria-modal="true" aria-labelledby="hire-modal-title">
             <button type="button" class="hire-modal__close" data-hire-close aria-label="Close hiring notice">&times;</button>
@@ -2747,7 +2747,7 @@
             <a class="hire-modal__mail" href="mailto:info@zanndental.com?subject=Dental%20technician%20application">info@zanndental.com</a>
             <a class="hire-modal__phone" href="tel:+14166965454">(416) 696-5454</a>
         </div>
-    </div>
+    </div> -->
     <!-- ===== HIRING POPUP END ===== -->
 
     <!-- Stats banner -->
@@ -3143,47 +3143,47 @@
             if (howSection) howObserver.observe(howSection);
 
             // ===== HIRING POPUP START — delete through HIRING POPUP END =====
-            (function () {
-                var KEY = 'zann_hiring_notice';
-                var modal = document.getElementById('hire-modal');
-                if (!modal) return;
-                var closeBtn = modal.querySelector('.hire-modal__close');
-                function alreadySeen() {
-                    try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; }
-                }
-                function markSeen() {
-                    try { sessionStorage.setItem(KEY, '1'); } catch (e) { /* ignore */ }
-                }
-                function closeModal() {
-                    if (!modal.classList.contains('is-open')) return;
-                    modal.classList.remove('is-open');
-                    modal.setAttribute('aria-hidden', 'true');
-                    document.documentElement.classList.remove('hire-modal-open');
-                    document.body.classList.remove('hire-modal-open');
-                    markSeen();
-                    window.setTimeout(function () {
-                        if (!modal.classList.contains('is-open')) modal.hidden = true;
-                    }, 280);
-                }
-                function openModal() {
-                    if (alreadySeen()) return;
-                    modal.hidden = false;
-                    modal.setAttribute('aria-hidden', 'false');
-                    document.documentElement.classList.add('hire-modal-open');
-                    document.body.classList.add('hire-modal-open');
-                    requestAnimationFrame(function () {
-                        modal.classList.add('is-open');
-                        if (closeBtn) closeBtn.focus();
-                    });
-                }
-                modal.querySelectorAll('[data-hire-close]').forEach(function (el) {
-                    el.addEventListener('click', closeModal);
-                });
-                document.addEventListener('keydown', function (e) {
-                    if (e.key === 'Escape') closeModal();
-                });
-                window.setTimeout(openModal, 600);
-            })();
+            // (function () {
+            //     var KEY = 'zann_hiring_notice';
+            //     var modal = document.getElementById('hire-modal');
+            //     if (!modal) return;
+            //     var closeBtn = modal.querySelector('.hire-modal__close');
+            //     function alreadySeen() {
+            //         try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+            //     }
+            //     function markSeen() {
+            //         try { sessionStorage.setItem(KEY, '1'); } catch (e) { /* ignore */ }
+            //     }
+            //     function closeModal() {
+            //         if (!modal.classList.contains('is-open')) return;
+            //         modal.classList.remove('is-open');
+            //         modal.setAttribute('aria-hidden', 'true');
+            //         document.documentElement.classList.remove('hire-modal-open');
+            //         document.body.classList.remove('hire-modal-open');
+            //         markSeen();
+            //         window.setTimeout(function () {
+            //             if (!modal.classList.contains('is-open')) modal.hidden = true;
+            //         }, 280);
+            //     }
+            //     function openModal() {
+            //         if (alreadySeen()) return;
+            //         modal.hidden = false;
+            //         modal.setAttribute('aria-hidden', 'false');
+            //         document.documentElement.classList.add('hire-modal-open');
+            //         document.body.classList.add('hire-modal-open');
+            //         requestAnimationFrame(function () {
+            //             modal.classList.add('is-open');
+            //             if (closeBtn) closeBtn.focus();
+            //         });
+            //     }
+            //     modal.querySelectorAll('[data-hire-close]').forEach(function (el) {
+            //         el.addEventListener('click', closeModal);
+            //     });
+            //     document.addEventListener('keydown', function (e) {
+            //         if (e.key === 'Escape') closeModal();
+            //     });
+            //     window.setTimeout(openModal, 600);
+            // })();
             // ===== HIRING POPUP END =====
 
              // Cookie consent popup (index page)
